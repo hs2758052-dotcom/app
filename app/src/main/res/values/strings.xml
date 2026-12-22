@@ -1,0 +1,10 @@
+
+<resources>
+    <string name="app_name">BuildingManager</string>
+    <string name="dashboard">داشبورد</string>
+    <string name="units">واحدها</string>
+    <string name="expenses">هزینه‌ها</string>
+    <string name="add_expense">ثبت هزینه</string>
+    <string name="debts">بدهی‌ها</string>
+    <string name="send_sms">ارسال پیامک</string>
+</resources>
