@@ -196,7 +196,7 @@ class MainActivity : Activity() {
                 }
                 if (token in listOf("+", "-", "*", "/")) {
                     if (expression.isEmpty() && token != "-") return
-                    if (expression.lastOrNull() in listOf('+', '-', '*', '/')) {
+                    if (expression.lastOrNull()?.let { it in listOf('+', '-', '*', '/') } == true) {
                         expression = expression.dropLast(1)
                     }
                 }
@@ -223,6 +223,9 @@ class MainActivity : Activity() {
 
     private fun render() {
         val fg = if (lightMode) Color.rgb(28, 35, 54) else Color.WHITE
+        val header = root.getChildAt(0) as LinearLayout
+        (header.getChildAt(0) as TextView).setTextColor(fg)
+        (root.getChildAt(2) as TextView).setTextColor(if (lightMode) Color.rgb(65, 75, 100) else Color.rgb(205, 215, 235))
         root.setBackgroundColor(if (lightMode) lightBg else darkBg)
         themeButton.text = if (lightMode) "☾" else "☼"
         themeButton.background = rounded(if (lightMode) Color.rgb(225, 231, 244) else darkCard, 18)
@@ -232,7 +235,13 @@ class MainActivity : Activity() {
         historyView.background = rounded(if (lightMode) lightCard else darkCard, 16)
         historyView.setTextColor(if (lightMode) Color.rgb(65, 75, 100) else Color.rgb(190, 200, 220))
         expressionView.text = if (expression.isEmpty()) "محاسبه را شروع کنید" else toPersian(expression.replace("*", "×").replace("/", "÷").replace("-", "−"))
-        resultView.text = if (expression.isEmpty()) "۰" else toPersian(expression)
+        val preview = if (expression.isEmpty()) null else runCatching { format(evaluate(expression)) }.getOrNull()
+        resultView.text = when {
+            expression.isEmpty() -> "۰"
+            showingResult -> toPersian(expression)
+            preview != null -> toPersian(preview)
+            else -> "…"
+        }
         historyView.text = if (history.isEmpty()) "هنوز محاسبه‌ای انجام نشده" else history.joinToString("\n")
         // Rebuild key colors when switching themes.
         val grid = root.getChildAt(root.childCount - 1) as? GridLayout
