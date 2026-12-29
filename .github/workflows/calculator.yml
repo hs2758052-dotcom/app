@@ -22,11 +22,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
+      - name: Set up Gradle 8.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.0"
       - name: Build debug APK
-        run: |
-          chmod +x gradlew
-          ./gradlew -p calculator --no-daemon clean assembleDebug
+        run: gradle -p calculator --no-daemon clean assembleDebug
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
