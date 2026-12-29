@@ -190,7 +190,7 @@ class MainActivity : Activity() {
                     else -> key
                 }
                 if (token == ".") {
-                    val last = expression.substringAfterLast(Regex("[+\\-*/()]"), expression)
+                    val last = (expression.split(Regex("[+\\-*/()]")).lastOrNull() ?: expression)
                     if (last.contains(".")) return
                     if (last.isEmpty()) expression += "0"
                 }
